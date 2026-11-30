@@ -226,7 +226,7 @@ function inject(item){
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
     "beforeend",
-    `<button class="box">
+    `<button class="box" data-category=${item.category}>
         <h1 class="name">${item.name}</h1>
         <h3 class="category">${item.category}</h3>
         <p class="desc">${item.desc}</p>
@@ -236,13 +236,19 @@ function inject(item){
     </button>`
     );
 }
-function cont(kate){
-    const balls = kate;
-    balls.forEach(ball=>inject(ball));
-}
-// cont(PokeBalls)
 PokeBalls.forEach(ball=>inject(ball));
-/* 
+function filCa(category) {
+  document.querySelectorAll(".box").forEach((box) => {
+    let boCa = box.getAttribute("data-category");
+    if (category === boCa || category === "all") {
+      box.style.display = "";
+    } else {
+      box.style.display = "none";
+    }
+  });
+}
+filCa("Guaranteed")
+
 const pk = document.querySelector(".pk")
 const st = document.querySelector(".st")
 const gu = document.querySelector(".gu")
@@ -252,47 +258,15 @@ const ev = document.querySelector(".ev")
 const sc = document.querySelector(".sc")
 const sp = document.querySelector(".sp")
 
-pk.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(PokeBalls)
-    });
-st.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.standa.balls)
-    });
-gu.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.guaran.balls)
-    });
-tm.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.time.balls)
-    });
-cf.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.comfort.balls)
-    });
-ev.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.enviro.balls)
-    });
-sc.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.stat.balls)
-    });
-sp.addEventListener("click",() => {
-        // Clear existing content first to avoid duplicates
-        container.innerHTML = '';
-        cont(categories.species.balls)
-    });
-
+pk.addEventListener("click", filCa("all"));
+st.addEventListener("click", filCa("Standard"));
+gu.addEventListener("click", filCa("Guaranteed"));
+tm.addEventListener("click", filCa("Time"));
+cf.addEventListener("click", filCa("Comfort"));
+ev.addEventListener("click", filCa("Environment"));
+sc.addEventListener("click", filCa("Statistic"));
+sp.addEventListener("click", filCa("Species"));
+/*
 function cject(item){
     const kars = document.querySelector(".cart")
     Object.keys(this).forEach(item => {kars.insertAdjacentHTML(
