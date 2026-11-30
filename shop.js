@@ -183,10 +183,10 @@ class Cart{
             this.content[item.name]["total"]+=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
         }
-        else if(this.content[item.name]["stock"]===0)
+        /* else if(this.content[item.name]["stock"]===0)
         {
             console.log("Ran out");
-        }
+        } */
         else
         {
             this.content[item.name]=item;
