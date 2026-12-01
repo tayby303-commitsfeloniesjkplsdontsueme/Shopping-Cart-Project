@@ -213,6 +213,10 @@ class Cart{
         console.log("Cart:")
         console.log(this.content)
     }
+    carttl()
+    {
+        this.keys("total").forEach(ttl=>ttl)
+    }
 }
 
 const cart = new Cart();
@@ -247,7 +251,7 @@ function filCa(category) {
     }
   });
 }
-filCa("Guaranteed")
+filCa("all")
 
 const pk = document.querySelector(".pk")
 const st = document.querySelector(".st")
@@ -258,27 +262,30 @@ const ev = document.querySelector(".ev")
 const sc = document.querySelector(".sc")
 const sp = document.querySelector(".sp")
 
-pk.addEventListener("click", filCa("all"));
-st.addEventListener("click", filCa("Standard"));
-gu.addEventListener("click", filCa("Guaranteed"));
-tm.addEventListener("click", filCa("Time"));
-cf.addEventListener("click", filCa("Comfort"));
-ev.addEventListener("click", filCa("Environment"));
-sc.addEventListener("click", filCa("Statistic"));
-sp.addEventListener("click", filCa("Species"));
-/*
+pk.addEventListener("click", (e) => {filCa("all");});
+st.addEventListener("click", (e) => {filCa("Standard");});
+gu.addEventListener("click", (e) => {filCa("Guaranteed");});
+tm.addEventListener("click", (e) => {filCa("Time");});
+cf.addEventListener("click", (e) => {filCa("Comfort");});
+ev.addEventListener("click", (e) => {filCa("Environment");});
+sc.addEventListener("click", (e) => {filCa("Statistic");});
+sp.addEventListener("click", (e) => {filCa("Species");});
+
 function cject(item){
     const kars = document.querySelector(".cart")
-    Object.keys(this).forEach(item => {kars.insertAdjacentHTML(
+    kars.insertAdjacentHTML(
         "beforeend",
         `<div class="item">
             <h3 class="name">${item.name}</h3>
             <p class="qty">${item.qty}</p>
             <p class="ttl">$${item.ttl}</p>
             <button class="remove">remove</button>
-        </div>`)});
-    amount(item);
+        </div>`);
 }
+Object.keys(cart).forEach(item => {
+  cject(item)});
+
+cject(cart["great ball"])
 function amount(item){
         const qty = document.querySelector(".qty")
         const ttl = document.querySelector(".ttl")
@@ -291,9 +298,10 @@ bx.addEventListener("click",cject(cart["great ball"]));
 Object.keys(cart).forEach(key => {
   console.log(`${key}: ${cart[key]}`); 
 });
+let discount = 1;
 document.querySelector("form").addEventListener("submit", function (event) {
-  event.preventDefault();
-  let x = document.querySelector("#coupon");
-  console.log(x.value);
-  x.value = "";
-}); */
+    event.preventDefault();
+    let x = document.querySelector("#coupon").value;
+    if (x==="Shih tzu")
+        console.log("ttyffyj")
+});
