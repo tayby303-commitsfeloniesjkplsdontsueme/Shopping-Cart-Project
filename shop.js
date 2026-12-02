@@ -13,7 +13,7 @@ const PokeBalls = [
         stock: 20,
         img: "greatball.webp"
     },
-    {name: "ultra ball",//3\
+    {name: "ultra ball",//3
         category: "Standard",
         price: 100,
         desc: "a very successful pokeball",
@@ -177,22 +177,24 @@ class Cart{
     }
     add(item)
     {
-        if (this.content[item.name])
+        if(item.stock<=0)
+        {
+            console.log("Ran out");
+        }
+        else if (this.content[item.name])
         {
             this.content[item.name]["qty"]++;
             this.content[item.name]["total"]+=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
+            cject(item);
         }
-        /* else if(this.content[item.name]["stock"]===0)
-        {
-            console.log("Ran out");
-        } */
         else
         {
             this.content[item.name]=item;
             this.content[item.name]["qty"]=1;
             this.content[item.name]["total"]=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
+            cject(item);
         }
     }
     sbt(item)
@@ -210,12 +212,15 @@ class Cart{
     }
     show()
     {
+        const sum = (key) =>
+        Object.values(this.content).reduce((all, item) =>
+            typeof item[key] === "number" ? all + item[key] : all, 0);
+        const amount = sum("qty");
+        const total = sum("total");
         console.log("Cart:")
+        this.content["amount"]=amount
+        this.content["total"]=total
         console.log(this.content)
-    }
-    carttl()
-    {
-        this.keys("total").forEach(ttl=>ttl)
     }
 }
 
@@ -230,13 +235,13 @@ function inject(item){
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
     "beforeend",
-    `<button class="box" data-category=${item.category}>
+    `<button class="box" data-category="${item.category}">
         <h1 class="name">${item.name}</h1>
         <h3 class="category">${item.category}</h3>
         <p class="desc">${item.desc}</p>
         <p class="price">$${item.price}</p>
         <img class="img" src="images/${item.img}" alt=${item.img}>
-        <span class"stock"> Remaining: ${item.stock}</span>
+        <span class="stock"> Remaining: ${item.stock}</span>
     </button>`
     );
 }
@@ -251,8 +256,7 @@ function filCa(category) {
     }
   });
 }
-filCa("all")
-
+  
 const pk = document.querySelector(".pk")
 const st = document.querySelector(".st")
 const gu = document.querySelector(".gu")
@@ -261,47 +265,76 @@ const cf = document.querySelector(".cf")
 const ev = document.querySelector(".ev")
 const sc = document.querySelector(".sc")
 const sp = document.querySelector(".sp")
-
-pk.addEventListener("click", (e) => {filCa("all");});
-st.addEventListener("click", (e) => {filCa("Standard");});
-gu.addEventListener("click", (e) => {filCa("Guaranteed");});
-tm.addEventListener("click", (e) => {filCa("Time");});
-cf.addEventListener("click", (e) => {filCa("Comfort");});
-ev.addEventListener("click", (e) => {filCa("Environment");});
-sc.addEventListener("click", (e) => {filCa("Statistic");});
-sp.addEventListener("click", (e) => {filCa("Species");});
+pk.addEventListener("click", () => {filCa("all");});
+st.addEventListener("click", () => {filCa("Standard");});
+gu.addEventListener("click", () => {filCa("Guaranteed");});
+tm.addEventListener("click", () => {filCa("Time");});
+cf.addEventListener("click", () => {filCa("Comfort");});
+ev.addEventListener("click", () => {filCa("Environment");});
+sc.addEventListener("click", () => {filCa("Statistic");});
+sp.addEventListener("click", () => {filCa("Species");});
 
 function cject(item){
     const kars = document.querySelector(".cart")
+    const ite = [...kars.querySelectorAll(".item")].find(e => e.dataset.category === item.name);
+    if (ite){
+        ite.querySelector(".qty").textContent = `Amount: ${item.qty}`;
+        ite.querySelector(".ttl").textContent = `$${item.total}`;
+        return;}
     kars.insertAdjacentHTML(
         "beforeend",
-        `<div class="item">
-            <h3 class="name">${item.name}</h3>
+        `<div class="item" data-category="${item.name}">
+            <p class="name">${item.name}</p>
             <p class="qty">${item.qty}</p>
-            <p class="ttl">$${item.ttl}</p>
+            <p class="ttl">$${item.total}</p>
             <button class="remove">remove</button>
         </div>`);
-}
-Object.keys(cart).forEach(item => {
-  cject(item)});
-
-cject(cart["great ball"])
-function amount(item){
-        const qty = document.querySelector(".qty")
-        const ttl = document.querySelector(".ttl")
-        qty.textContent = `Amount: ${item.qty}`
-        ttl.textContent = `Total Cost: $${item.ttl}`
-        cart.add(item)
+    };
+function upstock(item){
+        document.querySelectorAll(".box").forEach(box => {
+        if (box.querySelector(".name").textContent === item.name){
+            box.querySelector(".stock").textContent = ` Remaining: ${item.stock}`;
+                item.stock <= 0 ? "Ran Out" : ` Remaining: ${item.stock}`;
+        }
+    });
 }
 const bx = document.querySelectorAll(".box");
-bx.addEventListener("click",cject(cart["great ball"]));
-Object.keys(cart).forEach(key => {
-  console.log(`${key}: ${cart[key]}`); 
-});
-let discount = 1;
+bx.forEach(box => box.addEventListener("click",() =>
+  {const ball = PokeBalls.find(b => b.name === box.querySelector(".name").textContent);
+  cart.add(ball);
+  cart.show();
+  upstock(ball);
+  }));
+
+function remove(item){
+    const kars = document.querySelector(".cart")
+    const ite = [...kars.querySelectorAll(".item")].find(e => e.dataset.category === item.name);
+    if (!ite) return;
+    else if (item.qty <= 0){
+        ite.style.display="none";
+    }
+    else{
+        ite.querySelector(".qty").textContent = `Amount: ${item.qty}`;
+        ite.querySelector(".ttl").textContent = `$${item.total}`;};
+}
+const im = document.querySelectorAll(".item");
+im.forEach.querySelector(".remove").addEventListener("click", () =>
+      {const ball = PokeBalls.find(b => b.name === im.querySelector(".name").textContent);
+      cart.sbt(ball);
+      if (ball.qty <= 0){
+          im.remove();
+          delete cart.content[ball.name];
+      } else {
+          im.querySelector(".qty").textContent = `Amount: ${ball.qty}`;
+          im.querySelector(".ttl").textContent = `$${ball.total}`;
+      }
+      cart.show();
+      upstock(ball);
+      });
+/* let discount = 1;
 document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
     let x = document.querySelector("#coupon").value;
     if (x==="Shih tzu")
         console.log("ttyffyj")
-});
+}); */
