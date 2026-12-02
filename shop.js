@@ -174,6 +174,8 @@ class Cart{
     constructor()
     {
         this.content={};
+        this.amount=0;
+        this.total=0;
     }
     add(item)
     {
@@ -284,10 +286,10 @@ function cject(item){
     kars.insertAdjacentHTML(
         "beforeend",
         `<div class="item" data-category="${item.name}">
-            <p class="name">${item.name}</p>
+            <span class="name">${item.name}</span>
+            <button class="remove"> X </button>
             <p class="qty">${item.qty}</p>
             <p class="ttl">$${item.total}</p>
-            <button class="remove">remove</button>
         </div>`);
     };
 function upstock(item){
@@ -302,7 +304,7 @@ const bx = document.querySelectorAll(".box");
 bx.forEach(box => box.addEventListener("click",() =>
   {const ball = PokeBalls.find(b => b.name === box.querySelector(".name").textContent);
   cart.add(ball);
-  cart.show();
+  qtytl();
   upstock(ball);
   }));
 
@@ -321,7 +323,7 @@ function remove(item){
         ite.querySelector(".qty").textContent = `Amount: ${item.qty}`;
         ite.querySelector(".ttl").textContent = `$${item.total}`;
     }
-    cart.show();
+    qtytl();
     upstock(item);
 }
 document.querySelector(".cart").addEventListener("click", (e) => {
@@ -329,6 +331,13 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     const name = e.target.parentElement.dataset.category;
     remove(cart.content[name]);
 });
+
+function qtytl(){
+    const qtl = document.querySelector(".qtl")
+    cart.show()
+    qtl.textContent = `Amount: ${cart.amount} | Total: $${cart.total}`;
+}
+qtytl();
 const coupons = { "shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
 let discount = 1;
 
