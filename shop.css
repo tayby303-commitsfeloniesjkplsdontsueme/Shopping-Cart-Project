@@ -34,8 +34,8 @@ body {
   font-family:Georgia, 'Times New Roman', Times, serif
 }
 .item{
-  height: 5rem;
-  width: 1rem;
+  height: auto;
+  width: auto;
 }
 .box {
   height: auto;
