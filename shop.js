@@ -307,34 +307,35 @@ bx.forEach(box => box.addEventListener("click",() =>
   }));
 
 function remove(item){
-    const kars = document.querySelector(".cart")
-    const ite = [...kars.querySelectorAll(".item")].find(e => e.dataset.category === item.name);
+    const kars = document.querySelector(".cart");
+    const ite = [...kars.querySelectorAll(".item")]
+        .find(e => e.dataset.category === item.name);
     if (!ite) return;
-    else if (item.qty <= 0){
-        ite.style.display="none";
-    }
-    else{
+
+    cart.sbt(item);
+
+    if (item.qty <= 0){
+        ite.remove();
+        delete cart.content[item.name];
+    } else {
         ite.querySelector(".qty").textContent = `Amount: ${item.qty}`;
-        ite.querySelector(".ttl").textContent = `$${item.total}`;};
+        ite.querySelector(".ttl").textContent = `$${item.total}`;
+    }
+    cart.show();
+    upstock(item);
 }
-const im = document.querySelectorAll(".item");
-im.forEach.querySelector(".remove").addEventListener("click", () =>
-      {const ball = PokeBalls.find(b => b.name === im.querySelector(".name").textContent);
-      cart.sbt(ball);
-      if (ball.qty <= 0){
-          im.remove();
-          delete cart.content[ball.name];
-      } else {
-          im.querySelector(".qty").textContent = `Amount: ${ball.qty}`;
-          im.querySelector(".ttl").textContent = `$${ball.total}`;
-      }
-      cart.show();
-      upstock(ball);
-      });
-/* let discount = 1;
-document.querySelector("form").addEventListener("submit", function (event) {
+document.querySelector(".cart").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("remove")) return;
+    const name = e.target.parentElement.dataset.category;
+    remove(cart.content[name]);
+});
+const coupons = { "shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
+let discount = 1;
+
+document.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
-    let x = document.querySelector("#coupon").value;
-    if (x==="Shih tzu")
-        console.log("ttyffyj")
-}); */
+    const input = document.querySelector("#coupon");
+    discount = coupons[input.value] || 1;
+    input.value = "";
+});
+const final = rawTotal * discount;
