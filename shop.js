@@ -339,7 +339,7 @@ function tomount()
 {
     const qtl = document.querySelector(".qtl");
     cart.show();
-    /* document.querySelector("form").addEventListener
+    document.querySelector("form").addEventListener
     ("submit", (event) => 
         {
           event.preventDefault();
@@ -347,7 +347,7 @@ function tomount()
           discount = coupons[input.value] ?? 1;
           input.value = "";
         }
-    ); */
+    );
     /* const final = cart.total * discount; */
     /* console.log(final); */
     qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount:  | Total: $${cart.total * 0.5}`;
