@@ -225,10 +225,7 @@ class Cart{
             typeof item[key] === "number" ? all + item[key] : all, 0);
         const amount = sum("qty");
         const total = sum("total");
-        console.log("Cart:")
-        /* this.content["amount"]=amount
-        this.content["total"]=total */
-        console.log(this.content)
+        console.log("Cart: ",this.content)
     }
 }
 
