@@ -174,7 +174,7 @@ class Cart{
     constructor()
     {
         this.content={};
-        this.amount=20;
+        this.amount=0;
         this.total=0;
     }
     add(item)
@@ -188,8 +188,8 @@ class Cart{
             this.content[item.name]["qty"]++;
             this.content[item.name]["total"]+=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
-            this.content["amount"]++;
-            this.content["total"]+=this.content[item.name]["price"];
+            this.amount++;
+            this.total+=this.content[item.name]["price"];
             cject(item);
         }
         else
@@ -198,8 +198,8 @@ class Cart{
             this.content[item.name]["qty"]=1;
             this.content[item.name]["total"]=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
-            this.content["amount"]++;
-            this.content["total"]+=this.content[item.name]["price"];
+            this.amount++;
+            this.total+=this.content[item.name]["price"];
             cject(item);
         }
     }
@@ -335,22 +335,34 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     remove(cart.content[name]);
 });
 
-function tomount(){
+function tomount()
+{
     const qtl = document.querySelector(".qtl");
     cart.show();
-    const final = cart.total * discount;
-    consol.log(final)
-    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Total: $${final}`;
+    /* document.querySelector("form").addEventListener
+    ("submit", (event) => 
+        {
+          event.preventDefault();
+          const input = document.querySelector("#coupon");
+          discount = coupons[input.value] ?? 1;
+          input.value = "";
+        }
+    ); */
+    /* const final = cart.total * discount; */
+    /* console.log(final); */
+    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount:  | Total: $${cart.total * 0.5}`;
 }
-tomount();
-const coupons = { "shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
-input.value = "";
-discount = coupons[input.value] ?? 1;
+
 tomount();
 
-document.querySelector("form").addEventListener("submit", (event) => {
+const coupons = {"shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
+/* input.value = "";
+discount = coupons[input.value] ?? 1; */
+tomount();
+
+/* document.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
     const input = document.querySelector("#coupon");
     discount = coupons[input.value] || 1;
     input.value = "";
-});
+}); */
