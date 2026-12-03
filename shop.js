@@ -335,27 +335,38 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     remove(cart.content[name]);
 });
 
+const coupons = {"1":0.2,"shihtzu": 0.9, "pokefan": 0.75, "NidAuraGod": 10};
 function tomount()
 {
     const qtl = document.querySelector(".qtl");
     cart.show();
     document.querySelector("form").addEventListener
-    ("submit", (event) => 
+    ("submit", function(event)
         {
           event.preventDefault();
-          const input = document.querySelector("#coupon");
-          discount = coupons[input.value] ?? 1;
-          input.value = "";
+          let inp = document.querySelector("#coupon");
+          if (inp.value==="")
+          {
+            qtl.textContent = `Amount: ${cart.amount} | Total: $${cart.total}`;
+          }
+          else
+          {
+            console.log(inp.value);
+            let val = inp.value ?? 1;
+            let discount = coupons[input.value] ?? 1;
+            qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount: ${discount}% | Total: $${cart.total * discount}`;
+          }
         }
     );
-    /* const final = cart.total * discount; */
-    /* console.log(final); */
-    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount:  | Total: $${cart.total * 0.5}`;
+    let inp = document.querySelector("#coupon");
+          inp.value=""
+          console.log(inp.value);
+          let val = inp.value ?? 1;
+    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount: ${100 - 100}% | Total: $${cart.total * (100/100)}`;
 }
 
 tomount();
 
-const coupons = {"shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
 /* input.value = "";
 discount = coupons[input.value] ?? 1; */
 tomount();
