@@ -274,10 +274,17 @@ pk.addEventListener("click", () => {filCa("all");});
 st.addEventListener("click", () => {filCa("Standard");});
 gu.addEventListener("click", () => {filCa("Guaranteed");});
 tm.addEventListener("click", () => {filCa("Time");});
-cf.addEventListener("click", () => {filCa("Comfort");});
+cf.addEventListener("click", () => {filCa("Comfort");});s
 ev.addEventListener("click", () => {filCa("Environment");});
 sc.addEventListener("click", () => {filCa("Statistic");});
 sp.addEventListener("click", () => {filCa("Species");});
+
+function syncHeight() {
+  const ch = document.querySelector('.container').offsetHeight; // rendered height in px
+  const vw = window.innerWidth;
+  const ratio = (ch / vw) + vw; // height in vw
+  document.querySelector('.cart').style.height = `${ratio}vw`;
+}
 
 function cject(item){
     const kars = document.querySelector(".cart")
