@@ -174,7 +174,7 @@ class Cart{
     constructor()
     {
         this.content={};
-        this.amount=0;
+        this.amount=20;
         this.total=0;
     }
     add(item)
@@ -339,11 +339,13 @@ function tomount(){
     const qtl = document.querySelector(".qtl");
     cart.show();
     const final = cart.total * discount;
-    qtl.textContent = `Amount: ${cart.amount} | Total: $${final}`;
+    consol.log(final)
+    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Total: $${final}`;
 }
+tomount();
 const coupons = { "shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
-discount = coupons[input.value.trim().toLowerCase()] ?? 1;
 input.value = "";
+discount = coupons[input.value] ?? 1;
 tomount();
 
 document.querySelector("form").addEventListener("submit", (event) => {
