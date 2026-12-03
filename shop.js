@@ -307,7 +307,7 @@ const bx = document.querySelectorAll(".box");
 bx.forEach(box => box.addEventListener("click",() =>
   {const ball = PokeBalls.find(b => b.name === box.querySelector(".name").textContent);
   cart.add(ball);
-  qtytl();
+  tomount();
   upstock(ball);
   }));
 
@@ -326,7 +326,7 @@ function remove(item){
         ite.querySelector(".qty").textContent = `Amount: ${item.qty}`;
         ite.querySelector(".ttl").textContent = `$${item.total}`;
     }
-    qtytl();
+    tomount();
     upstock(item);
 }
 document.querySelector(".cart").addEventListener("click", (e) => {
@@ -335,14 +335,16 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     remove(cart.content[name]);
 });
 
-function qtytl(){
-    const qtl = document.querySelector(".qtl")
-    cart.show()
-    qtl.textContent = `Amount: ${cart.amount} | Total: $${cart.total}`;
+function tomount(){
+    const qtl = document.querySelector(".qtl");
+    cart.show();
+    const final = cart.total * discount;
+    qtl.textContent = `Amount: ${cart.amount} | Total: $${final}`;
 }
-qtytl();
 const coupons = { "shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
-let discount = 1;
+discount = coupons[input.value.trim().toLowerCase()] ?? 1;
+input.value = "";
+tomount();
 
 document.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -350,4 +352,3 @@ document.querySelector("form").addEventListener("submit", (event) => {
     discount = coupons[input.value] || 1;
     input.value = "";
 });
-const final = rawTotal * discount;
