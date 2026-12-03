@@ -353,8 +353,8 @@ function tomount()
           {
             console.log(inp.value);
             let val = inp.value ?? 1;
-            let discount = coupons[input.value] ?? 1;
-            qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount: ${discount}% | Total: $${cart.total * discount}`;
+            let discount = coupons[inp.value] ?? 1;
+            qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount: ${discount * 100}% of the Subtotal | Total: $${cart.total * discount}`;
           }
         }
     );
@@ -362,18 +362,6 @@ function tomount()
           inp.value=""
           console.log(inp.value);
           let val = inp.value ?? 1;
-    qtl.textContent = `Amount: ${cart.amount} | Subtotal: $${cart.total} | Discount: ${100 - 100}% | Total: $${cart.total * (100/100)}`;
+    qtl.textContent = `Amount: ${cart.amount} Total: $${cart.total}`;
 }
-
 tomount();
-
-/* input.value = "";
-discount = coupons[input.value] ?? 1; */
-tomount();
-
-/* document.querySelector("form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const input = document.querySelector("#coupon");
-    discount = coupons[input.value] || 1;
-    input.value = "";
-}); */
