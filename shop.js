@@ -188,6 +188,8 @@ class Cart{
             this.content[item.name]["qty"]++;
             this.content[item.name]["total"]+=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
+            this.content["amount"]++;
+            this.content["total"]+=this.content[item.name]["price"];
             cject(item);
         }
         else
@@ -196,6 +198,8 @@ class Cart{
             this.content[item.name]["qty"]=1;
             this.content[item.name]["total"]=this.content[item.name]["price"];
             this.content[item.name]["stock"]--;
+            this.content["amount"]++;
+            this.content["total"]+=this.content[item.name]["price"];
             cject(item);
         }
     }
@@ -206,6 +210,8 @@ class Cart{
             this.content[item.name]["qty"]--;
             this.content[item.name]["total"]-=this.content[item.name]["price"];
             this.content[item.name]["stock"]++;
+            this.content["amount"]--;
+            this.content["total"]-=this.content[item.name]["price"];
         }
         else
         {
@@ -220,8 +226,8 @@ class Cart{
         const amount = sum("qty");
         const total = sum("total");
         console.log("Cart:")
-        this.content["amount"]=amount
-        this.content["total"]=total
+        /* this.content["amount"]=amount
+        this.content["total"]=total */
         console.log(this.content)
     }
 }
