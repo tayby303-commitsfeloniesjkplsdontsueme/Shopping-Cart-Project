@@ -335,7 +335,7 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     remove(cart.content[name]);
 });
 
-const coupons = {"1":0.2,"shihtzu": 0.9, "pokefan": 0.75, "NidAuraGod": 10};
+const coupons = {"1":0.2,"shihtzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
 function tomount()
 {
     const qtl = document.querySelector(".qtl");
