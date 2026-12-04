@@ -31,7 +31,7 @@ body {
 }
 .cart{
   float: left;
-  min-height: fit-content;
+  min-height: 94vw;
   height: auto;
   width: 8.75%;
   justify-content: left;
