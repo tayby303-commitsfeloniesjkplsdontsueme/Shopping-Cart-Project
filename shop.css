@@ -32,7 +32,7 @@ body {
 .cart{
   float: left;
   min-height: 94vw;
-  height: auto;
+  height: windowframe;
   width: 8.75%;
   justify-content: left;
   background-color: aqua;
