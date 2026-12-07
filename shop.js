@@ -291,7 +291,7 @@ function cject(item){
         `<div class="item" data-category="${item.name}">
             <span class="name">${item.name}</span>
             <button class="remove"> X </button>
-            <p class="qty">${item.qty}</p>
+            <p class="qty">Amount: ${item.qty}</p>
             <p class="ttl">$${item.total}</p>
         </div>`);
     };
@@ -335,7 +335,7 @@ document.querySelector(".cart").addEventListener("click", (e) => {
     remove(cart.content[name]);
 });
 
-const coupons = {"1":0.2,"shihtzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
+const coupons = {"1":0.2,"shih tzu": 0.9, "pokefan": 0.75, "Nid Aura God": 10};
 function tomount()
 {
     const qtl = document.querySelector(".qtl");
