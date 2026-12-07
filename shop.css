@@ -31,7 +31,7 @@ body {
 }
 .cart{
   float: left;
-  min-height: 94vw;
+  min-height: 98.4vw;
   height: windowframe;
   width: 8.75%;
   justify-content: left;
@@ -59,7 +59,7 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   margin: 2rem auto;
-  gap: 10%;
+  gap: 20px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2rem; /* space between items */
