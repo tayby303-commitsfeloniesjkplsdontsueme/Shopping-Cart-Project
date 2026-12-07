@@ -8,8 +8,6 @@ body
 }
 body {
   background-color: #464646;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
 }
 .coupon{
   position: sticky;
