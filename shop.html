@@ -9,25 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Balthazar&display=swap" rel="stylesheet">
 </head>
 <body>
-    <section role="banner" class="coupon">
-        <span class="qtl">hi</span>
-        <form action="">
-            <label for="coupon">Coupon Code</label>
-            <input type="text" name="coupon" id="coupon" />
-            <button type="submit">Submit Code</button>
-        </form>
-        <div class="cate">
-            <span>Categories: </span>
-            <button class="pk">All</button>
-            <button class="st">Standard</button>
-            <button class="gu">Guaranteed</button>
-            <button class="tm">Time</button>
-            <button class="cf">Comfort</button>
-            <button class="ev">Environment</button>
-            <button class="sc">Statistic</button>
-            <button class="sp">Species</button>
-        </div>
-    </section>
     <section class="cart">
         <header>Cart:</header>
             <!--<div class="item" data-category="${item.name}">
@@ -37,14 +18,35 @@
             <p class="ttl">$${item.total}</p>
         </div>-->
     </section>
-    <section class="container">
-        <!--<div class="box" >
-        <h1 class="name"></h1>
-        <h2 class="category"></h2>
-        <p class="desc"></p>
-        <button class="price">$</button>
-        <img class="img" src="images/${item.img}" alt=${item.img}/>
-        </div>-->
+    <section class="else">
+      <section role="banner" class="coupon">
+          <span class="qtl">hi</span>
+          <form action="">
+              <label for="coupon">Coupon Code</label>
+              <input type="text" name="coupon" id="coupon" />
+              <button type="submit">Submit Code</button>
+          </form>
+          <div class="cate">
+              <span>Categories: </span>
+              <button class="pk">All</button>
+              <button class="st">Standard</button>
+              <button class="gu">Guaranteed</button>
+              <button class="tm">Time</button>
+              <button class="cf">Comfort</button>
+              <button class="ev">Environment</button>
+              <button class="sc">Statistic</button>
+              <button class="sp">Species</button>
+          </div>
+      </section>
+      <section class="container">
+          <!--<div class="box" >
+          <h1 class="name"></h1>
+          <h2 class="category"></h2>
+          <p class="desc"></p>
+          <button class="price">$</button>
+          <img class="img" src="images/${item.img}" alt=${item.img}/>
+          </div>-->
+      </section>
     </section>
     <script src="shop.js"></script>
 </body>
