@@ -62,7 +62,7 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2rem; /* space between items */
-  float: right;
+  /* float: right; */
 }
 .name {
   font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
