@@ -8,6 +8,8 @@ body
 }
 body {
   background-color: #464646;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 .coupon{
   position: sticky;
@@ -31,7 +33,7 @@ body {
 }
 .cart{
   float: left;
-  min-height: 98.4vw;
+  min-height: 98.4rem;
   height: windowframe;
   width: 8.75%;
   justify-content: left;
@@ -53,13 +55,12 @@ body {
   text-align: center;
 }
 .container {
-  display: flex;
+  display: grid;
   left: 0;
   width: 90%;
   flex-wrap: wrap;
   justify-content: space-between;
   margin: 2rem auto;
-  gap: 20px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2rem; /* space between items */
