@@ -232,9 +232,9 @@ class Cart{
 const cart = new Cart();
 /* const cart2 = new Cart(); */
 
+/* cart.add(PokeBalls[1]);
 cart.add(PokeBalls[1]);
-cart.add(PokeBalls[1]);
-cart.show();
+cart.show(); */
 
 function inject(item){
     const container = document.querySelector(".container");
